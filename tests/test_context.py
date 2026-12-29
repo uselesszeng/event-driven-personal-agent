@@ -72,6 +72,20 @@ class TestContextBuilder(unittest.TestCase):
         self.assertTrue(folded)
         self.assertIn("摘要：", folded[0].text)
         self.assertIn("×", folded[0].line)
+        self.assertTrue(folded[0].text.startswith("摘要：最近 "))
+
+    def test_compaction_does_not_stack_prefix(self):
+        b = ContextBuilder(budget_tokens=10_000, compact_at=2)
+        for i in range(10):  # 触发多次折叠，已折叠条目会被再次折叠
+            b.observe(ev("chat.message", "chat", f"消息{i}", float(i)), "ok")
+        texts = [h.text for h in b.history if h.count > 1]
+        self.assertTrue(texts)
+        for t in texts:
+            self.assertEqual(t.count("摘要：最近 "), 1)
+            self.assertTrue(t.startswith("摘要：最近 [chat/chat.message] 消息"))
+        self.assertEqual(sum(h.count for h in b.history), 10)
+        newest = max(h.ts for h in b.history)
+        self.assertEqual(newest, 9.0)
 
     def test_invalid_mode(self):
         with self.assertRaises(ValueError):

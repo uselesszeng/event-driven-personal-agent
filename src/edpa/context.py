@@ -70,6 +70,14 @@ class ContextRecord:
         return self.dropped_items > 0
 
 
+SUMMARY_PREFIX = "摘要：最近 "
+
+
+def _summary_body(text: str) -> str:
+    """已折叠过的条目再折叠时，不重复叠加前缀。"""
+    return text[len(SUMMARY_PREFIX) :] if text.startswith(SUMMARY_PREFIX) else text
+
+
 @dataclass
 class ContextBuilder:
     """增量维护历史，并按预算或全量构造模型输入。
@@ -107,13 +115,14 @@ class ContextBuilder:
         folded: dict[tuple[str, str], HistoryItem] = {}
         for item in old:
             key = (item.source, item.kind)
+            body = _summary_body(item.text)
             if key in folded:
                 head = folded[key]
                 head.count += item.count
-                head.text = f"摘要：最近 {item.text}"
+                head.text = SUMMARY_PREFIX + body
                 head.ts = item.ts
             else:
-                folded[key] = HistoryItem(item.source, item.kind, f"摘要：最近 {item.text}", "…", item.ts, item.count)
+                folded[key] = HistoryItem(item.source, item.kind, SUMMARY_PREFIX + body, "…", item.ts, item.count)
         self.history = list(folded.values()) + keep
 
     @property

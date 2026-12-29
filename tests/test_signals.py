@@ -94,6 +94,17 @@ class TestGenStream(unittest.TestCase):
         self.assertEqual(meta2["seed"], 1)
         self.assertEqual([e.to_dict() for e in events2], [e.to_dict() for e in events])
 
+    def test_read_jsonl_with_bom(self):
+        meta, events = build_stream(seed=2, duration=3.0)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "bom.jsonl"
+            write_jsonl(p, meta, events)
+            raw = p.read_bytes()
+            p.write_bytes(b"\xef\xbb\xbf" + raw)  # 模拟带 UTF-8 BOM 的文件
+            meta2, events2 = read_jsonl(p)
+        self.assertEqual(meta2["seed"], 2)
+        self.assertEqual([e.to_dict() for e in events2], [e.to_dict() for e in events])
+
     def test_deterministic_and_sources_independent(self):
         _, a = build_stream(seed=3, duration=10.0)
         _, b = build_stream(seed=3, duration=10.0)

@@ -151,7 +151,7 @@ async def run_replay(events: list[Event], cfg: BenchConfig, trace: bool = False)
         if cfg.filter_ttl and e.expired(clock):
             records.append({"ts": e.ts, "kind": e.kind, "priority": e.priority, "latency": None, "input": 0, "output": 0, "ok": False, "reason": "expired"})
             if trace:
-                step_handled.append([e.kind, e.priority, 0, 0, 0, 0, 0, 0])
+                step_handled.append([e.kind, e.priority, 0, 0, 0, 0, 0, 0, 1, 0])
             return
         rec = ctx.build(e)
         reply = model.reply(e)
@@ -160,11 +160,12 @@ async def run_replay(events: list[Event], cfg: BenchConfig, trace: bool = False)
         latency = clock - e.ts
         meter.record(e.kind, rec.total_tokens, out)
         ctx.observe(e, reply)
+        merged_cnt = int(e.payload.get("merged", 1))
+        on_time = e.ttl is None or latency <= e.ttl
         if e.kind in TASK_KINDS:
-            cnt = int(e.payload.get("merged", 1))
-            tasks_done += cnt
-            if e.ttl is None or latency <= e.ttl:
-                tasks_on_time += cnt
+            tasks_done += merged_cnt
+            if on_time:
+                tasks_on_time += merged_cnt
         records.append(
             {
                 "ts": e.ts,
@@ -180,7 +181,8 @@ async def run_replay(events: list[Event], cfg: BenchConfig, trace: bool = False)
             }
         )
         if trace:
-            step_handled.append([e.kind, e.priority, rec.system_tokens, rec.history_tokens, rec.current_tokens, out, round(latency, 3), 1])
+            # [kind, priority, system, history, current, output, latency, ok, merged_count, on_time]
+            step_handled.append([e.kind, e.priority, rec.system_tokens, rec.history_tokens, rec.current_tokens, out, round(latency, 3), 1, merged_cnt, int(on_time)])
 
     while i < n:
         if bus.pending() == 0:
@@ -306,10 +308,10 @@ def run_all(events: list[Event], ablations: list[str] | None = None, **overrides
 def load_events(args: argparse.Namespace) -> tuple[dict[str, Any], list[Event]]:
     path = Path(args.stream)
     if path.exists():
-        meta, events = read_jsonl(path)
-        return meta, events
-    meta, events = build_stream(args.seed, args.duration)
-    return meta, events
+        return read_jsonl(path)
+    if args.stream_explicit:
+        raise SystemExit(f"错误：--stream 指向的文件不存在：{path.resolve()}（缺省路径才会按 --seed/--duration 回退生成）")
+    return build_stream(args.seed, args.duration)
 
 
 def summary(data: dict[str, Any]) -> str:
@@ -338,7 +340,7 @@ def summary(data: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="回放基准：Token / 延迟 / 完成率 + 消融")
-    p.add_argument("--stream", default="bench/streams/default.jsonl", help="JSONL 事件流；不存在时按 --seed/--duration 生成")
+    p.add_argument("--stream", default=None, help="JSONL 事件流；缺省 bench/streams/default.jsonl，缺省路径不存在时按 --seed/--duration 生成；显式指定却不存在则报错退出")
     p.add_argument("--seed", type=int, default=2027)
     p.add_argument("--duration", type=float, default=60.0)
     p.add_argument("--ablation", default="none,baseline,no_merge,no_budget,no_preempt", help="逗号分隔：none|no_merge|no_budget|no_preempt|baseline")
@@ -351,6 +353,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", default="bench/out/report.json")
     p.add_argument("--trace", default="", help="把优化模式的逐步轨迹写到该路径（供演示页使用）")
     args = p.parse_args(argv)
+    args.stream_explicit = args.stream is not None
+    if args.stream is None:
+        args.stream = "bench/streams/default.jsonl"
 
     meta, events = load_events(args)
     names = [s.strip() for s in args.ablation.split(",") if s.strip()]

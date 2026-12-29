@@ -19,89 +19,89 @@
       "events": {
         "total": 926,
         "received": 926,
-        "merged": 619,
+        "merged": 623,
         "dropped_expired": 0,
         "dropped_cap": 0,
-        "expired_on_handle": 8,
-        "handled_ok": 299
+        "expired_on_handle": 9,
+        "handled_ok": 294
       },
       "tokens": {
-        "input": 25634,
-        "output": 2797,
-        "total": 28431,
-        "calls": 299,
-        "avg_context": 85.7324,
+        "input": 25734,
+        "output": 2794,
+        "total": 28528,
+        "calls": 294,
+        "avg_context": 87.5306,
         "max_context": 256,
-        "history_final": 1000,
+        "history_final": 798,
         "by_kind": [
           {
             "kind": "hw.sample",
-            "input": 12618,
-            "output": 1721,
-            "calls": 231,
-            "total": 14339
+            "input": 12228,
+            "output": 1673,
+            "calls": 224,
+            "total": 13901
           },
           {
             "kind": "chat.group",
-            "input": 5771,
-            "output": 489,
-            "calls": 23,
-            "total": 6260
+            "input": 6006,
+            "output": 508,
+            "calls": 24,
+            "total": 6514
           },
           {
             "kind": "chat.message",
-            "input": 2756,
-            "output": 238,
-            "calls": 11,
-            "total": 2994
+            "input": 2999,
+            "output": 264,
+            "calls": 12,
+            "total": 3263
           },
           {
             "kind": "hw.alert",
-            "input": 1988,
+            "input": 1991,
             "output": 161,
             "calls": 8,
-            "total": 2149
+            "total": 2152
           },
           {
             "kind": "chat.notify",
-            "input": 756,
+            "input": 744,
             "output": 30,
             "calls": 3,
-            "total": 786
+            "total": 774
           },
           {
             "kind": "timer.tick",
-            "input": 655,
+            "input": 669,
             "output": 44,
             "calls": 11,
-            "total": 699
+            "total": 713
           },
           {
             "kind": "chat.noise",
-            "input": 592,
+            "input": 597,
             "output": 90,
             "calls": 10,
-            "total": 682
+            "total": 687
           },
           {
             "kind": "timer.task",
-            "input": 498,
+            "input": 500,
             "output": 24,
             "calls": 2,
-            "total": 522
+            "total": 524
           }
         ]
       },
       "latency": {
-        "e2e_mean": 0.8663,
-        "e2e_p50": 0.826,
-        "e2e_p95": 1.786,
-        "e2e_max": 2.132,
+        "e2e_mean": 0.8877,
+        "e2e_p50": 0.874,
+        "e2e_p95": 1.742,
+        "e2e_max": 2.184,
         "urgent_count": 8,
-        "urgent_mean": 0.761,
-        "urgent_p95": 1.354,
-        "urgent_max": 1.354,
-        "sim_time": 60.238
+        "urgent_mean": 0.8632,
+        "urgent_p95": 1.39,
+        "urgent_max": 1.39,
+        "sim_time": 60.288
       },
       "tasks": {
         "total": 65,
@@ -109,7 +109,7 @@
         "completion_rate": 1.0,
         "on_time": 65,
         "on_time_rate": 1.0,
-        "tokens_per_completed": 437.4
+        "tokens_per_completed": 438.9
       }
     },
     "baseline": {
@@ -244,88 +244,88 @@
         "total": 926,
         "received": 926,
         "merged": 0,
-        "dropped_expired": 41,
-        "dropped_cap": 313,
-        "expired_on_handle": 320,
-        "handled_ok": 252
+        "dropped_expired": 61,
+        "dropped_cap": 306,
+        "expired_on_handle": 312,
+        "handled_ok": 247
       },
       "tokens": {
-        "input": 27229,
-        "output": 2740,
-        "total": 29969,
-        "calls": 252,
-        "avg_context": 108.0516,
+        "input": 27270,
+        "output": 2697,
+        "total": 29967,
+        "calls": 247,
+        "avg_context": 110.4049,
         "max_context": 256,
-        "history_final": 667,
+        "history_final": 628,
         "by_kind": [
           {
             "kind": "hw.sample",
-            "input": 9989,
-            "output": 1298,
-            "calls": 170,
-            "total": 11287
+            "input": 9869,
+            "output": 1247,
+            "calls": 163,
+            "total": 11116
           },
           {
             "kind": "chat.group",
-            "input": 10005,
+            "input": 9992,
             "output": 845,
             "calls": 40,
-            "total": 10850
+            "total": 10837
           },
           {
             "kind": "chat.message",
-            "input": 3005,
+            "input": 2985,
             "output": 264,
             "calls": 12,
-            "total": 3269
+            "total": 3249
           },
           {
             "kind": "hw.alert",
-            "input": 2010,
+            "input": 2009,
             "output": 161,
             "calls": 8,
-            "total": 2171
+            "total": 2170
           },
           {
             "kind": "chat.notify",
-            "input": 739,
+            "input": 759,
             "output": 30,
             "calls": 3,
-            "total": 769
+            "total": 789
           },
           {
             "kind": "chat.noise",
-            "input": 582,
+            "input": 612,
             "output": 90,
             "calls": 10,
-            "total": 672
-          },
-          {
-            "kind": "timer.task",
-            "input": 491,
-            "output": 24,
-            "calls": 2,
-            "total": 515
+            "total": 702
           },
           {
             "kind": "timer.tick",
-            "input": 408,
-            "output": 28,
-            "calls": 7,
-            "total": 436
+            "input": 545,
+            "output": 36,
+            "calls": 9,
+            "total": 581
+          },
+          {
+            "kind": "timer.task",
+            "input": 499,
+            "output": 24,
+            "calls": 2,
+            "total": 523
           }
         ]
       },
       "latency": {
-        "e2e_mean": 1.8331,
-        "e2e_p50": 2.02,
-        "e2e_p95": 2.907,
-        "e2e_max": 4.109,
+        "e2e_mean": 1.8791,
+        "e2e_p50": 2.056,
+        "e2e_p95": 2.919,
+        "e2e_max": 5.607,
         "urgent_count": 8,
-        "urgent_mean": 1.2708,
-        "urgent_p95": 2.044,
-        "urgent_max": 2.044,
-        "sim_time": 62.018
+        "urgent_mean": 1.314,
+        "urgent_p95": 2.386,
+        "urgent_max": 2.386,
+        "sim_time": 61.95
       },
       "tasks": {
         "total": 65,
@@ -333,7 +333,7 @@
         "completion_rate": 1.0,
         "on_time": 65,
         "on_time_rate": 1.0,
-        "tokens_per_completed": 461.1
+        "tokens_per_completed": 461.0
       }
     },
     "no_budget": {
@@ -467,89 +467,89 @@
       "events": {
         "total": 926,
         "received": 926,
-        "merged": 625,
+        "merged": 631,
         "dropped_expired": 0,
         "dropped_cap": 0,
         "expired_on_handle": 1,
-        "handled_ok": 300
+        "handled_ok": 294
       },
       "tokens": {
-        "input": 25634,
-        "output": 2812,
-        "total": 28446,
-        "calls": 300,
-        "avg_context": 85.4467,
+        "input": 25685,
+        "output": 2798,
+        "total": 28483,
+        "calls": 294,
+        "avg_context": 87.3639,
         "max_context": 256,
-        "history_final": 1016,
+        "history_final": 810,
         "by_kind": [
           {
             "kind": "hw.sample",
-            "input": 12576,
-            "output": 1736,
-            "calls": 232,
-            "total": 14312
+            "input": 12145,
+            "output": 1674,
+            "calls": 224,
+            "total": 13819
           },
           {
             "kind": "chat.group",
-            "input": 5753,
-            "output": 489,
-            "calls": 23,
-            "total": 6242
+            "input": 5997,
+            "output": 511,
+            "calls": 24,
+            "total": 6508
           },
           {
             "kind": "chat.message",
-            "input": 2773,
-            "output": 238,
-            "calls": 11,
-            "total": 3011
+            "input": 2990,
+            "output": 264,
+            "calls": 12,
+            "total": 3254
           },
           {
             "kind": "hw.alert",
-            "input": 1999,
+            "input": 2010,
             "output": 161,
             "calls": 8,
-            "total": 2160
+            "total": 2171
           },
           {
             "kind": "chat.notify",
-            "input": 756,
+            "input": 750,
             "output": 30,
             "calls": 3,
-            "total": 786
+            "total": 780
           },
           {
             "kind": "timer.tick",
-            "input": 691,
+            "input": 688,
             "output": 44,
             "calls": 11,
-            "total": 735
+            "total": 732
           },
           {
             "kind": "chat.noise",
-            "input": 592,
+            "input": 593,
             "output": 90,
             "calls": 10,
-            "total": 682
+            "total": 683
           },
           {
             "kind": "timer.task",
-            "input": 494,
+            "input": 512,
             "output": 24,
             "calls": 2,
-            "total": 518
+            "total": 536
           }
         ]
       },
       "latency": {
-        "e2e_mean": 0.8323,
-        "e2e_p50": 0.85,
-        "e2e_p95": 1.761,
-        "e2e_max": 2.082,
+        "e2e_mean": 0.8513,
+        "e2e_p50": 0.866,
+        "e2e_p95": 1.646,
+        "e2e_max": 2.155,
         "urgent_count": 8,
-        "urgent_mean": 1.2917,
-        "urgent_p95": 1.966,
-        "urgent_max": 1.966,
-        "sim_time": 60.268
+        "urgent_mean": 1.2338,
+        "urgent_p95": 2.12,
+        "urgent_max": 2.12,
+        "sim_time": 60.19
       },
       "tasks": {
         "total": 65,
@@ -557,29 +557,29 @@
         "completion_rate": 1.0,
         "on_time": 65,
         "on_time_rate": 1.0,
-        "tokens_per_completed": 437.6
+        "tokens_per_completed": 438.2
       }
     }
   },
   "comparison": {
     "baseline_total": 9081208,
-    "optimized_total": 28431,
+    "optimized_total": 28528,
     "token_reduction_pct": 99.69,
     "input_reduction_pct": 99.72,
     "baseline_avg_context": 9798.4093,
-    "optimized_avg_context": 85.7324,
+    "optimized_avg_context": 87.5306,
     "baseline_urgent_mean": 7635.7657,
-    "optimized_urgent_mean": 0.761,
+    "optimized_urgent_mean": 0.8632,
     "baseline_e2e_mean": 6053.7752,
-    "optimized_e2e_mean": 0.8663,
+    "optimized_e2e_mean": 0.8877,
     "baseline_completion": 1.0,
     "optimized_completion": 1.0,
     "baseline_on_time": 0.0615,
     "optimized_on_time": 1.0,
     "baseline_tokens_per_task": 139710.9,
-    "optimized_tokens_per_task": 437.4,
+    "optimized_tokens_per_task": 438.9,
     "baseline_sim_time": 18174.434,
-    "optimized_sim_time": 60.238
+    "optimized_sim_time": 60.288
   },
   "stream": {
     "generator": "edpa-signals/0.1",

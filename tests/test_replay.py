@@ -21,6 +21,25 @@ def small_stream() -> list:
     return events
 
 
+STREAM_KINDS = ("hw.sample", "timer.tick", "chat.noise")
+
+
+def mirror_tasks_so_far(trace: list, n: int) -> dict:
+    """镜像 demo/index.html 的 tasksSoFar：分母含被丢弃的任务，分子为按时完成的任务。"""
+    total = done = on_time = 0
+    for s in trace[:n]:
+        total += sum(1 for e in s["in"] if e[1] not in STREAM_KINDS)
+        for h in s["handled"]:
+            if h[0] in STREAM_KINDS:
+                continue
+            m = h[8] or 1
+            if h[7]:
+                done += m
+            if h[9]:
+                on_time += m
+    return {"total": total, "done": done, "on_time": on_time}
+
+
 class TestReplay(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -91,6 +110,24 @@ class TestReplay(unittest.TestCase):
         for s in steps:
             self.assertEqual({"t", "in", "merged", "dropped", "handled", "hist", "items", "cum", "clock"}, set(s))
             self.assertEqual(len(s["in"]), len(s["handled"]) + s["merged"] + s["dropped"])
+            for h in s["handled"]:
+                self.assertEqual(len(h), 10, "轨迹 handled 需携带 merged 条数与 on_time 标记")
+
+    def test_trace_task_accounting_matches_report(self):
+        # 演示页用轨迹推算“任务按时完成率”，必须与报告的 tasks 口径一致（含被丢弃的任务）
+        for name in ("none", "baseline", "no_budget", "no_merge", "no_preempt"):
+            r = asyncio.run(replay.run_replay(self.events, replay.config_for(name), trace=True))
+            m = mirror_tasks_so_far(r["trace"], len(r["trace"]))
+            self.assertEqual(m["total"], r["tasks"]["total"], name)
+            self.assertEqual(m["done"], r["tasks"]["completed"], name)
+            self.assertEqual(m["on_time"], r["tasks"]["on_time"], name)
+            self.assertAlmostEqual(m["on_time"] / m["total"], r["tasks"]["on_time_rate"], places=4, msg=name)
+
+    def test_explicit_missing_stream_exits_nonzero(self):
+        with self.assertRaises(SystemExit) as cm:
+            replay.main(["--stream", "bench/streams/does-not-exist.jsonl", "--out", "bench/out/_x.json"])
+        self.assertIn("不存在", str(cm.exception))
+        self.assertIsInstance(cm.exception.code, str)  # 非数字 0 的退出码：打印消息并以 1 退出
 
     def test_fake_model_deterministic(self):
         m = replay.FakeModel()

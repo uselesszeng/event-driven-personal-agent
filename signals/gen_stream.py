@@ -78,7 +78,7 @@ def read_jsonl(path: Path | str) -> tuple[dict[str, Any], list[Event]]:
     path = Path(path)
     meta: dict[str, Any] = {}
     events: list[Event] = []
-    with path.open("r", encoding="utf-8") as f:
+    with path.open("r", encoding="utf-8-sig") as f:  # 兼容带 BOM 的文件（Windows 记事本等）
         for line in f:
             line = line.strip()
             if not line:
