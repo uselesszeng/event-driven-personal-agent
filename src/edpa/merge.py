@@ -24,7 +24,19 @@ def merge_same_kind(events: Sequence[Event], window: float) -> list[Event]:
     return merged
 
 
-def route(events: Sequence[Event], max_queue: int) -> list[Event]:
-    """按优先级插队排序，并限制队列长度（低优先级被丢弃）。"""
-    ordered = sorted(events, key=lambda x: (x.priority, x.ts))
-    return ordered[:max_queue]
+def route(events: Sequence[Event], max_queue: int, preempt: bool = True) -> list[Event]:
+    """按优先级插队排序，并限制队列长度（低优先级被丢弃）。
+
+    ``preempt=False`` 时保持到达顺序（先进先出），溢出时丢弃队尾，
+    用来模拟没有插队路由的基线。``max_queue<=0`` 表示不限制队列长度。
+    """
+    if preempt:
+        ordered = sorted(events, key=lambda x: (x.priority, x.ts))
+        if max_queue <= 0 or len(ordered) <= max_queue:
+            return ordered
+        # 溢出时从最低优先级、最晚到达的开始丢弃
+        dropped = sorted(range(len(ordered)), key=lambda k: (-ordered[k].priority, -ordered[k].ts))
+        keep = set(range(len(ordered))) - set(dropped[: len(ordered) - max_queue])
+        return [ordered[k] for k in sorted(keep)]
+    ordered = sorted(events, key=lambda x: x.ts)
+    return ordered if max_queue <= 0 else ordered[:max_queue]

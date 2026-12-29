@@ -1,0 +1,603 @@
+{
+  "runs": {
+    "none": {
+      "config": {
+        "merge": true,
+        "budget": true,
+        "preempt": true,
+        "filter_ttl": true,
+        "queue_cap": true,
+        "budget_tokens": 256,
+        "stream_budget": 64,
+        "merge_window": 1.0,
+        "max_queue": 16,
+        "base_latency": 0.03,
+        "per_token_latency": 0.002,
+        "compact_at": 16,
+        "ablation": "none"
+      },
+      "events": {
+        "total": 926,
+        "received": 926,
+        "merged": 619,
+        "dropped_expired": 0,
+        "dropped_cap": 0,
+        "expired_on_handle": 8,
+        "handled_ok": 299
+      },
+      "tokens": {
+        "input": 25634,
+        "output": 2797,
+        "total": 28431,
+        "calls": 299,
+        "avg_context": 85.7324,
+        "max_context": 256,
+        "history_final": 1000,
+        "by_kind": [
+          {
+            "kind": "hw.sample",
+            "input": 12618,
+            "output": 1721,
+            "calls": 231,
+            "total": 14339
+          },
+          {
+            "kind": "chat.group",
+            "input": 5771,
+            "output": 489,
+            "calls": 23,
+            "total": 6260
+          },
+          {
+            "kind": "chat.message",
+            "input": 2756,
+            "output": 238,
+            "calls": 11,
+            "total": 2994
+          },
+          {
+            "kind": "hw.alert",
+            "input": 1988,
+            "output": 161,
+            "calls": 8,
+            "total": 2149
+          },
+          {
+            "kind": "chat.notify",
+            "input": 756,
+            "output": 30,
+            "calls": 3,
+            "total": 786
+          },
+          {
+            "kind": "timer.tick",
+            "input": 655,
+            "output": 44,
+            "calls": 11,
+            "total": 699
+          },
+          {
+            "kind": "chat.noise",
+            "input": 592,
+            "output": 90,
+            "calls": 10,
+            "total": 682
+          },
+          {
+            "kind": "timer.task",
+            "input": 498,
+            "output": 24,
+            "calls": 2,
+            "total": 522
+          }
+        ]
+      },
+      "latency": {
+        "e2e_mean": 0.8663,
+        "e2e_p50": 0.826,
+        "e2e_p95": 1.786,
+        "e2e_max": 2.132,
+        "urgent_count": 8,
+        "urgent_mean": 0.761,
+        "urgent_p95": 1.354,
+        "urgent_max": 1.354,
+        "sim_time": 60.238
+      },
+      "tasks": {
+        "total": 65,
+        "completed": 65,
+        "completion_rate": 1.0,
+        "on_time": 65,
+        "on_time_rate": 1.0,
+        "tokens_per_completed": 437.4
+      }
+    },
+    "baseline": {
+      "config": {
+        "merge": false,
+        "budget": false,
+        "preempt": false,
+        "filter_ttl": false,
+        "queue_cap": false,
+        "budget_tokens": 256,
+        "stream_budget": 64,
+        "merge_window": 1.0,
+        "max_queue": 16,
+        "base_latency": 0.03,
+        "per_token_latency": 0.002,
+        "compact_at": 16,
+        "ablation": "baseline"
+      },
+      "events": {
+        "total": 926,
+        "received": 926,
+        "merged": 0,
+        "dropped_expired": 0,
+        "dropped_cap": 0,
+        "expired_on_handle": 0,
+        "handled_ok": 926
+      },
+      "tokens": {
+        "input": 9073327,
+        "output": 7881,
+        "total": 9081208,
+        "calls": 926,
+        "avg_context": 9798.4093,
+        "max_context": 19564,
+        "history_final": 19536,
+        "by_kind": [
+          {
+            "kind": "hw.sample",
+            "input": 8246833,
+            "output": 6423,
+            "calls": 840,
+            "total": 8253256
+          },
+          {
+            "kind": "chat.group",
+            "input": 338016,
+            "output": 845,
+            "calls": 40,
+            "total": 338861
+          },
+          {
+            "kind": "chat.message",
+            "input": 154556,
+            "output": 264,
+            "calls": 12,
+            "total": 154820
+          },
+          {
+            "kind": "timer.tick",
+            "input": 108460,
+            "output": 44,
+            "calls": 11,
+            "total": 108504
+          },
+          {
+            "kind": "hw.alert",
+            "input": 95735,
+            "output": 161,
+            "calls": 8,
+            "total": 95896
+          },
+          {
+            "kind": "chat.noise",
+            "input": 75010,
+            "output": 90,
+            "calls": 10,
+            "total": 75100
+          },
+          {
+            "kind": "chat.notify",
+            "input": 30028,
+            "output": 30,
+            "calls": 3,
+            "total": 30058
+          },
+          {
+            "kind": "timer.task",
+            "input": 24689,
+            "output": 24,
+            "calls": 2,
+            "total": 24713
+          }
+        ]
+      },
+      "latency": {
+        "e2e_mean": 6053.7752,
+        "e2e_p50": 4537.74,
+        "e2e_p95": 16358.254,
+        "e2e_max": 18114.534,
+        "urgent_count": 8,
+        "urgent_mean": 7635.7657,
+        "urgent_p95": 15694.944,
+        "urgent_max": 15694.944,
+        "sim_time": 18174.434
+      },
+      "tasks": {
+        "total": 65,
+        "completed": 65,
+        "completion_rate": 1.0,
+        "on_time": 4,
+        "on_time_rate": 0.0615,
+        "tokens_per_completed": 139710.9
+      }
+    },
+    "no_merge": {
+      "config": {
+        "merge": false,
+        "budget": true,
+        "preempt": true,
+        "filter_ttl": true,
+        "queue_cap": true,
+        "budget_tokens": 256,
+        "stream_budget": 64,
+        "merge_window": 1.0,
+        "max_queue": 16,
+        "base_latency": 0.03,
+        "per_token_latency": 0.002,
+        "compact_at": 16,
+        "ablation": "no_merge"
+      },
+      "events": {
+        "total": 926,
+        "received": 926,
+        "merged": 0,
+        "dropped_expired": 41,
+        "dropped_cap": 313,
+        "expired_on_handle": 320,
+        "handled_ok": 252
+      },
+      "tokens": {
+        "input": 27229,
+        "output": 2740,
+        "total": 29969,
+        "calls": 252,
+        "avg_context": 108.0516,
+        "max_context": 256,
+        "history_final": 667,
+        "by_kind": [
+          {
+            "kind": "hw.sample",
+            "input": 9989,
+            "output": 1298,
+            "calls": 170,
+            "total": 11287
+          },
+          {
+            "kind": "chat.group",
+            "input": 10005,
+            "output": 845,
+            "calls": 40,
+            "total": 10850
+          },
+          {
+            "kind": "chat.message",
+            "input": 3005,
+            "output": 264,
+            "calls": 12,
+            "total": 3269
+          },
+          {
+            "kind": "hw.alert",
+            "input": 2010,
+            "output": 161,
+            "calls": 8,
+            "total": 2171
+          },
+          {
+            "kind": "chat.notify",
+            "input": 739,
+            "output": 30,
+            "calls": 3,
+            "total": 769
+          },
+          {
+            "kind": "chat.noise",
+            "input": 582,
+            "output": 90,
+            "calls": 10,
+            "total": 672
+          },
+          {
+            "kind": "timer.task",
+            "input": 491,
+            "output": 24,
+            "calls": 2,
+            "total": 515
+          },
+          {
+            "kind": "timer.tick",
+            "input": 408,
+            "output": 28,
+            "calls": 7,
+            "total": 436
+          }
+        ]
+      },
+      "latency": {
+        "e2e_mean": 1.8331,
+        "e2e_p50": 2.02,
+        "e2e_p95": 2.907,
+        "e2e_max": 4.109,
+        "urgent_count": 8,
+        "urgent_mean": 1.2708,
+        "urgent_p95": 2.044,
+        "urgent_max": 2.044,
+        "sim_time": 62.018
+      },
+      "tasks": {
+        "total": 65,
+        "completed": 65,
+        "completion_rate": 1.0,
+        "on_time": 65,
+        "on_time_rate": 1.0,
+        "tokens_per_completed": 461.1
+      }
+    },
+    "no_budget": {
+      "config": {
+        "merge": true,
+        "budget": false,
+        "preempt": true,
+        "filter_ttl": true,
+        "queue_cap": true,
+        "budget_tokens": 256,
+        "stream_budget": 64,
+        "merge_window": 1.0,
+        "max_queue": 16,
+        "base_latency": 0.03,
+        "per_token_latency": 0.002,
+        "compact_at": 16,
+        "ablation": "no_budget"
+      },
+      "events": {
+        "total": 926,
+        "received": 926,
+        "merged": 258,
+        "dropped_expired": 572,
+        "dropped_cap": 0,
+        "expired_on_handle": 44,
+        "handled_ok": 52
+      },
+      "tokens": {
+        "input": 44678,
+        "output": 842,
+        "total": 45520,
+        "calls": 52,
+        "avg_context": 859.1923,
+        "max_context": 1864,
+        "history_final": 1847,
+        "by_kind": [
+          {
+            "kind": "chat.group",
+            "input": 17807,
+            "output": 381,
+            "calls": 18,
+            "total": 18188
+          },
+          {
+            "kind": "chat.message",
+            "input": 13228,
+            "output": 218,
+            "calls": 10,
+            "total": 13446
+          },
+          {
+            "kind": "hw.alert",
+            "input": 4300,
+            "output": 80,
+            "calls": 4,
+            "total": 4380
+          },
+          {
+            "kind": "chat.notify",
+            "input": 3719,
+            "output": 30,
+            "calls": 3,
+            "total": 3749
+          },
+          {
+            "kind": "hw.sample",
+            "input": 2525,
+            "output": 90,
+            "calls": 12,
+            "total": 2615
+          },
+          {
+            "kind": "timer.task",
+            "input": 1400,
+            "output": 12,
+            "calls": 1,
+            "total": 1412
+          },
+          {
+            "kind": "chat.noise",
+            "input": 1298,
+            "output": 27,
+            "calls": 3,
+            "total": 1325
+          },
+          {
+            "kind": "timer.tick",
+            "input": 401,
+            "output": 4,
+            "calls": 1,
+            "total": 405
+          }
+        ]
+      },
+      "latency": {
+        "e2e_mean": 9.5874,
+        "e2e_p50": 4.933,
+        "e2e_p95": 32.122,
+        "e2e_max": 33.255,
+        "urgent_count": 4,
+        "urgent_mean": 5.3615,
+        "urgent_p95": 6.676,
+        "urgent_max": 6.676,
+        "sim_time": 90.916
+      },
+      "tasks": {
+        "total": 65,
+        "completed": 56,
+        "completion_rate": 0.8615,
+        "on_time": 45,
+        "on_time_rate": 0.6923,
+        "tokens_per_completed": 812.9
+      }
+    },
+    "no_preempt": {
+      "config": {
+        "merge": true,
+        "budget": true,
+        "preempt": false,
+        "filter_ttl": true,
+        "queue_cap": true,
+        "budget_tokens": 256,
+        "stream_budget": 64,
+        "merge_window": 1.0,
+        "max_queue": 16,
+        "base_latency": 0.03,
+        "per_token_latency": 0.002,
+        "compact_at": 16,
+        "ablation": "no_preempt"
+      },
+      "events": {
+        "total": 926,
+        "received": 926,
+        "merged": 625,
+        "dropped_expired": 0,
+        "dropped_cap": 0,
+        "expired_on_handle": 1,
+        "handled_ok": 300
+      },
+      "tokens": {
+        "input": 25634,
+        "output": 2812,
+        "total": 28446,
+        "calls": 300,
+        "avg_context": 85.4467,
+        "max_context": 256,
+        "history_final": 1016,
+        "by_kind": [
+          {
+            "kind": "hw.sample",
+            "input": 12576,
+            "output": 1736,
+            "calls": 232,
+            "total": 14312
+          },
+          {
+            "kind": "chat.group",
+            "input": 5753,
+            "output": 489,
+            "calls": 23,
+            "total": 6242
+          },
+          {
+            "kind": "chat.message",
+            "input": 2773,
+            "output": 238,
+            "calls": 11,
+            "total": 3011
+          },
+          {
+            "kind": "hw.alert",
+            "input": 1999,
+            "output": 161,
+            "calls": 8,
+            "total": 2160
+          },
+          {
+            "kind": "chat.notify",
+            "input": 756,
+            "output": 30,
+            "calls": 3,
+            "total": 786
+          },
+          {
+            "kind": "timer.tick",
+            "input": 691,
+            "output": 44,
+            "calls": 11,
+            "total": 735
+          },
+          {
+            "kind": "chat.noise",
+            "input": 592,
+            "output": 90,
+            "calls": 10,
+            "total": 682
+          },
+          {
+            "kind": "timer.task",
+            "input": 494,
+            "output": 24,
+            "calls": 2,
+            "total": 518
+          }
+        ]
+      },
+      "latency": {
+        "e2e_mean": 0.8323,
+        "e2e_p50": 0.85,
+        "e2e_p95": 1.761,
+        "e2e_max": 2.082,
+        "urgent_count": 8,
+        "urgent_mean": 1.2917,
+        "urgent_p95": 1.966,
+        "urgent_max": 1.966,
+        "sim_time": 60.268
+      },
+      "tasks": {
+        "total": 65,
+        "completed": 65,
+        "completion_rate": 1.0,
+        "on_time": 65,
+        "on_time_rate": 1.0,
+        "tokens_per_completed": 437.6
+      }
+    }
+  },
+  "comparison": {
+    "baseline_total": 9081208,
+    "optimized_total": 28431,
+    "token_reduction_pct": 99.69,
+    "input_reduction_pct": 99.72,
+    "baseline_avg_context": 9798.4093,
+    "optimized_avg_context": 85.7324,
+    "baseline_urgent_mean": 7635.7657,
+    "optimized_urgent_mean": 0.761,
+    "baseline_e2e_mean": 6053.7752,
+    "optimized_e2e_mean": 0.8663,
+    "baseline_completion": 1.0,
+    "optimized_completion": 1.0,
+    "baseline_on_time": 0.0615,
+    "optimized_on_time": 1.0,
+    "baseline_tokens_per_task": 139710.9,
+    "optimized_tokens_per_task": 437.4,
+    "baseline_sim_time": 18174.434,
+    "optimized_sim_time": 60.238
+  },
+  "stream": {
+    "generator": "edpa-signals/0.1",
+    "seed": 2027,
+    "duration": 60.0,
+    "params": {
+      "chat_rate": 0.5,
+      "noise_ratio": 0.3,
+      "hw_sample_rate": 10.0,
+      "hw_spike_rate": 0.05,
+      "pir": true
+    },
+    "sources": [
+      "ChatSource",
+      "TimerSource",
+      "HwSimSource(temp)",
+      "HwSimSource(pir)"
+    ],
+    "event_count": 926
+  }
+}
