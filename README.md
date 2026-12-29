@@ -1,9 +1,9 @@
-# Event-Driven Personal Agent（课题 5.1 备选）
+# Event-Driven Personal Agent（课题 5.1 预研仓库）
 
-魔搭 AI 公开赛 2027 · 课题 5.1「低并发模型下的事件驱动 Personal Agent 框架与高频信号处理」备选参赛仓库。
-主选课题 5.2 见 https://github.com/uselesszeng/hybrid-cu-engine （CNB 主仓镜像）。
+魔搭 AI 公开赛 2027 · 课题 5.1「低并发模型下的事件驱动 Personal Agent 框架与高频信号处理」预研仓库（备选课题；主选 5.2，均已报名、等待初筛）。
+主选课题 5.2 预研仓库见 https://github.com/uselesszeng/hybrid-cu-engine （CNB 主仓镜像）。
 
-本仓库用于提前完成 5.1 的准备工作：事件模型、路由策略、增量上下文与回放基准，使课题切换成本最低。
+本仓库用于提前完成 5.1 的预研工作：事件模型、路由策略、增量上下文与回放基准，使课题切换成本最低。
 作者：songge176。纯 Python 标准库，无网络、无模型调用，核心逻辑确定、可回放。
 
 ## 课题要点（来自赛事说明）
@@ -28,7 +28,7 @@ bench/replay.py      回放基准：模拟时钟 + 确定性假模型，Token / 
 bench/reports/       回放报告（真实输出）
 demo/index.html      单文件演示页（零外部依赖），demo/build_demo.py 用真实回放数据注入
 tests/               确定性测试（44 项）
-docs/proposal-5.1.md 开题提案
+docs/proposal-5.1.md 课题提案（预研）
 ```
 
 ## 本地运行
